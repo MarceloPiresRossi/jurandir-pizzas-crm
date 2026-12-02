@@ -27,7 +27,7 @@ p{margin:0 0 12px}
 a{color:var(--ba)}
 :focus-visible{outline:3px solid var(--ba);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.band{padding:clamp(36px,5vw,72px) 0}
+.band{padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px)}
 .lead{font-size:clamp(18px,1.6vw,21px);max-width:62ch}
 .small{font-size:14px;color:var(--ba)}
 .src{font-size:13px;color:var(--ba);margin-top:10px;font-style:italic}
@@ -74,6 +74,9 @@ nav a.l.on{color:var(--to);border-color:var(--to)}
 .op .pic svg{position:absolute;inset:-6%;width:112%;height:112%;fill:var(--ba)}
 .op .pic img{position:relative;width:100%;height:100%;object-fit:contain}
 .op .chk{--c:var(--cr);background:repeating-conic-gradient(var(--cr) 0 25%,var(--to) 0 50%) 0 0/40px 40px}
+.et{border-top:6px solid var(--ba);padding-top:clamp(36px,5vw,64px)}
+.ettl{font-size:clamp(48px,7vw,96px);color:var(--to);padding-bottom:14px;border-bottom:6px solid var(--to);display:inline-block}
+.et+.wrap.band{padding-top:clamp(24px,3vw,40px)}
 /* editorial blocks */
 .cols{display:grid;gap:clamp(22px,3vw,40px)}
 .c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -233,7 +236,6 @@ footer h2{color:var(--cr)}footer h2 .g{color:var(--mu)}
  nav .logo{display:none}
 }
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="st" viewBox="0 0 100 100"><polygon points="50.0,0.0 59.3,21.5 79.4,9.5 74.3,32.4 97.6,34.5 80.0,50.0 97.6,65.5 74.3,67.6 79.4,90.5 59.3,78.5 50.0,100.0 40.7,78.5 20.6,90.5 25.7,67.6 2.4,65.5 20.0,50.0 2.4,34.5 25.7,32.4 20.6,9.5 40.7,21.5"/></symbol></svg>
@@ -270,11 +272,7 @@ footer h2{color:var(--cr)}footer h2 .g{color:var(--mu)}
 <main>
 <!-- ============ ETAPA 1 ============ -->
 <section id="etapa1" data-nav>
-  <div class="op"><div class="wrap">
-    <div><div class="k">ETAPA 1</div><h2>Entendimento<span class="g">dos desafios</span></h2>
-      <p class="lead">O problema central da Jurandir não é o sabor da pizza, mas o pós-compra.</p></div>
-    <div class="pic"><svg><use href="#st"/></svg><img src="img/pizza_mushroom.webp" alt="Pizza de cogumelos vista de cima"></div>
-  </div><div class="chk"></div></div>
+  <div class="et"><div class="wrap"><h2 class="ettl">Etapa 1</h2></div></div>
 
   <div class="wrap band">
     <div class="hd"><h2>Síntese do<span class="g">problema</span></h2><div class="sts"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div></div>
@@ -381,11 +379,7 @@ footer h2{color:var(--cr)}footer h2 .g{color:var(--mu)}
 
 <!-- ============ ETAPA 2 ============ -->
 <section id="etapa2" data-nav>
-  <div class="op"><div class="wrap">
-    <div><div class="k">ETAPA 2</div><h2>Mapeamento e<span class="g">clusterização</span></h2>
-      <p class="lead">A base registra o que o cliente compra, não como falar com ele.</p></div>
-    <div class="pic"><svg><use href="#st"/></svg><img src="img/pizza_margherita.webp" alt="Pizza marguerita vista de cima"></div>
-  </div><div class="chk"></div></div>
+  <div class="et"><div class="wrap"><h2 class="ettl">Etapa 2</h2></div></div>
 
   <div class="wrap band">
     <div class="hd"><h2>Seis<span class="g">conclusões</span></h2></div>
@@ -514,14 +508,12 @@ footer h2{color:var(--cr)}footer h2 .g{color:var(--mu)}
 
 <!-- ============ ETAPA 3 ============ -->
 <section id="etapa3" data-nav>
-  <div class="op"><div class="wrap">
-    <div><div class="k">ETAPAS 3 E 4 · ESTRATÉGIA 1</div><h2>Gente de verdade,<span class="g">pizza de verdade</span></h2>
-      <p class="lead">Mostrar a pizzaria real e transformar cada vídeo em contato.</p></div>
-    <div class="pic"><svg><use href="#st"/></svg><img src="img/pizza_neapolitan.webp" alt="Pizza napolitana vista de cima"></div>
-  </div><div class="rib g"><div class="st"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div><span>– Gente de verdade, pizza de verdade –</span><div class="st"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div></div></div>
+  <div class="et"><div class="wrap"><h2 class="ettl">Etapa 3</h2></div></div>
 
   <div class="wrap band">
-    <h2>Por que ela<span class="g">existe</span></h2>
+    <h2>Estratégia 1<span class="g">Gente de verdade, pizza de verdade</span></h2>
+    <p class="lead" style="margin-top:16px">Mostrar a pizzaria real e transformar cada vídeo em contato.</p>
+    <h3 style="margin-top:40px;color:var(--to)">Por que ela existe</h3>
     <div class="cols c3" style="margin-top:28px">
       <div class="it"><h4>O problema</h4><p>A pizza é o ponto forte (só 1 das 30 reclamações é sobre ela), mas o Instagram da pizzaria usa imagens de IA, o que contradiz a promessa de "pizza de verdade". E a base não tem telefone nem origem do cliente: hoje não existe como fazer CRM.</p></div>
       <div class="it"><h4>A ideia</h4><p>Mostrar a pizzaria real, com o Seu Jurandir, a esposa e o pizzaiolo, em fotos e vídeos. Cada vídeo termina com um convite para chamar no WhatsApp, e uma página de cadastro registra contato, bairro, origem e consentimento.</p></div>
@@ -551,6 +543,7 @@ footer h2{color:var(--cr)}footer h2 .g{color:var(--mu)}
 
 <!-- ============ ETAPA 4 ============ -->
 <section id="etapa4" data-nav>
+  <div class="et"><div class="wrap"><h2 class="ettl">Etapa 4</h2></div></div>
   <div class="wrap band">
     <div class="hd"><h2>Estratégia 2<span class="g">Freguês do Seu Jurandir</span></h2><div class="sts"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div></div>
     <div class="cols c3">
@@ -580,11 +573,7 @@ footer h2{color:var(--cr)}footer h2 .g{color:var(--mu)}
 
 <!-- ============ ETAPA 5 ============ -->
 <section id="etapa5" data-nav>
-  <div class="op"><div class="wrap">
-    <div><div class="k">ETAPA 5</div><h2>Viabilidade<span class="g">do plano</span></h2>
-      <p class="lead">As duas estratégias cabem numa equipe de três pessoas.</p></div>
-    <div class="pic"><svg><use href="#st"/></svg><img src="img/pizza_mushroom.webp" alt="Pizza de cogumelos vista de cima"></div>
-  </div><div class="chk"></div></div>
+  <div class="et"><div class="wrap"><h2 class="ettl">Etapa 5</h2></div></div>
 
   <div class="wrap band">
     <h2>Equipe e<span class="g">custo em 90 dias</span></h2>
@@ -661,11 +650,7 @@ footer h2{color:var(--cr)}footer h2 .g{color:var(--mu)}
 
 <!-- ============ ETAPA 6 ============ -->
 <section id="etapa6" data-nav>
-  <div class="op"><div class="wrap">
-    <div><div class="k">ETAPA 6</div><h2>Premissas e<span class="g">limitações</span></h2>
-      <p class="lead">O que supomos, o que a base não diz e como usamos IA.</p></div>
-    <div class="pic"><svg><use href="#st"/></svg><img src="img/pizza_margherita.webp" alt="Pizza marguerita vista de cima"></div>
-  </div><div class="chk"></div></div>
+  <div class="et"><div class="wrap"><h2 class="ettl">Etapa 6</h2></div></div>
 
   <div class="wrap band">
     <h2>Premissas<span class="g">do grupo</span></h2>
@@ -718,7 +703,7 @@ footer h2{color:var(--cr)}footer h2 .g{color:var(--mu)}
 /* ---------- links das produções: preencha os campos vazios ---------- */
 const PRODUCOES=[
  {t:'Apresentação',d:'Slides no Canva, Etapas 1 a 6.',url:'https://www.canva.com/d/dnPtx-zkJ75lTVY'},
- {t:'Documento final',d:'Google Docs, guia "Rascunho" com as Etapas 1 a 6.',url:'https://docs.google.com/document/d/13dwTg7Xd_ZSRBSnYsDk2TI4YRl8JDf7EFOmb6dxOztg'},
+ {t:'Documento final',d:'Google Docs, guia "Base" com as Etapas 1 a 6.',url:'https://docs.google.com/document/d/13dwTg7Xd_ZSRBSnYsDk2TI4YRl8JDf7EFOmb6dxOztg'},
  {t:'Base de dados do professor',d:'Planilha da Avaliação N2 (Filipe Crespo, CRM 2026/2, FAAP) usada no levantamento dos dados.',url:'https://docs.google.com/spreadsheets/d/1mq2ZxyeoLWpiW_3XHcC6mbG7UkPIC77wkF5-FyFyOt4/edit?usp=drivesdk'}
 ];
 const D={
@@ -828,15 +813,18 @@ document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.clo
 calc();
 /* produções */
 $('prods').innerHTML=PRODUCOES.map(p=>`<div class="prod"><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir →</a>`:'<span class="pend">Link a preencher</span>'}</div>`).join('');
+/* rótulos das tabelas no celular */
+for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
 /* tooltip */
 const tip=$('tip');
 const show=(el,x,y)=>{tip.textContent=el.dataset.tip;tip.classList.add('on');const r=tip.getBoundingClientRect();tip.style.left=Math.min(x+14,innerWidth-r.width-8)+'px';tip.style.top=Math.max(y-r.height-12,8)+'px'};
-document.addEventListener('pointermove',e=>{const el=e.target.closest('[data-tip]');if(el)show(el,e.clientX,e.clientY);else tip.classList.remove('on')});
+let tipEl=null,raf=0;document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const el=e.target.closest('[data-tip]');if(el){tipEl=el;show(el,e.clientX,e.clientY)}else if(tipEl){tipEl=null;tip.classList.remove('on')}})},{passive:true});
+document.addEventListener('scroll',()=>{if(tipEl){tipEl=null;tip.classList.remove('on')}},{passive:true});
 document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();show(el,r.left+r.width/2,r.top)}});
 document.addEventListener('focusout',()=>tip.classList.remove('on'));
 /* menu ativo */
 const links=[...document.querySelectorAll('nav a.l')];
-const navObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const on=links.find(a=>a.classList.contains('on'));if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}})},{rootMargin:'-45% 0px -50% 0px'});
+const navObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const on=links.find(a=>a.classList.contains('on'));if(on){const ul=on.closest('ul');const l=on.offsetLeft-ul.offsetLeft;if(l<ul.scrollLeft||l+on.offsetWidth>ul.scrollLeft+ul.clientWidth)ul.scrollLeft=l-16}}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('[data-nav]').forEach(s=>navObs.observe(s));
 /* revelar ao rolar */
 const q1Obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');q1Obs.unobserve(en.target)}}),{threshold:.3});
