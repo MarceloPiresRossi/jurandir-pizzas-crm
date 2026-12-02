@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jurandir Pizza's · CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm and loud like a hand-painted pizzeria sign, but every number exact, like a menu you can trust.
+   IDEA: the site behaves like the tablecloth menu of Jurandir Pizza's: checker bands, ribbons and stars frame each etapa.
+   PICTURE: real pizzas from the design system, cut out on cream or bleeding over a starburst, and charts inside mustard frames.
+   COLOUR and TYPE: cream ground, tomato and basil in flat fields, mustard only for frames; Lilita One caps for titles, DM Sans for text.
+   LAYOUT: one long scroll, sticky etapa menu, full-bleed tomato openers, editorial columns without boxes, tables with hairlines. */
+:root{color-scheme:light;--cr:#f6f4ea;--to:#ed3810;--ink:#c42a08;--ba:#1a7446;--mu:#ffb800;--wh:#fff;--bg:var(--cr)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--cr);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.005em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px);color:var(--to)}
+h2 .g{color:var(--ba);display:block}
+h3{font-size:clamp(22px,2.6vw,28px);color:var(--ba);margin-bottom:10px}
+p{margin:0 0 12px}
+a{color:var(--ba)}
+:focus-visible{outline:3px solid var(--ba);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(36px,5vw,72px) 0}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:62ch}
+.small{font-size:14px;color:var(--ba)}
+.src{font-size:13px;color:var(--ba);margin-top:10px;font-style:italic}
+b,strong{color:var(--ba)}
+/* checker + stars + ribbons */
+.chk{height:40px;background:repeating-conic-gradient(var(--c,var(--ba)) 0 25%,var(--cr) 0 50%) 0 0/40px 40px}
+.chk.t{--c:var(--to)}
+.chk.big{height:96px;background-size:96px 96px}
+.star{width:var(--s,28px);height:var(--s,28px);fill:var(--f,var(--ba));flex:none}
+.rib{background:var(--to);color:var(--cr);display:flex;align-items:center;gap:14px;padding:14px max(3vw,14px);justify-content:space-between}
+.rib.g{background:var(--ba)}
+.rib span{letter-spacing:.28em;text-transform:uppercase;font-size:clamp(12px,1.4vw,17px);text-align:center}
+.rib .st{display:flex;gap:6px}
+.rib .star{--f:var(--wh);--s:22px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--cr);border-bottom:3px solid var(--ba)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+nav .logo{font-family:"Lilita One";font-size:24px;color:var(--to);text-decoration:none;flex:none}
+nav .logo i{font-style:normal;color:var(--ba)}
+nav li{flex:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a.l{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--ba);font-weight:700;font-size:15px;white-space:nowrap;border-bottom:4px solid transparent}
+nav a.l.on{color:var(--to);border-color:var(--to)}
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center}
+.hero .in{padding:clamp(40px,7vw,96px) 0 clamp(40px,6vw,80px);position:relative;z-index:1}
+.kick{font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--ba);font-size:clamp(12px,1.4vw,16px)}
+.hero h1{font-size:clamp(64px,13vw,190px);color:var(--to);margin:18px 0 0}
+.hero h1 .g{color:var(--ba);display:block;font-size:.78em}
+.hero .tag{margin-top:26px;color:var(--to);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(14px,1.7vw,20px)}
+.hero .who{margin-top:10px;font-size:17px}
+.hero .p{position:absolute;width:clamp(180px,30vw,440px);top:50%;transform:translateY(-50%);z-index:0}
+.hero .p1{left:clamp(-220px,-11vw,-60px)}.hero .p2{right:clamp(-220px,-11vw,-60px)}
+.hero .sts{display:flex;justify-content:center;gap:10px;margin-top:22px}
+/* etapa openers */
+.op{background:var(--to);color:var(--cr);position:relative;overflow:hidden}
+.op .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:20px;padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(24px,3vw,40px)}
+.op .k{letter-spacing:.38em;font-weight:700;font-size:15px}
+.op h2{color:var(--cr);font-size:clamp(40px,5.4vw,78px);margin-top:12px}
+.op h2 .g{color:var(--mu)}
+.op .lead{margin-top:16px;color:var(--cr)}
+.op .pic{position:relative;aspect-ratio:1}
+.op .pic svg{position:absolute;inset:-6%;width:112%;height:112%;fill:var(--ba)}
+.op .pic img{position:relative;width:100%;height:100%;object-fit:contain}
+.op .chk{--c:var(--cr);background:repeating-conic-gradient(var(--cr) 0 25%,var(--to) 0 50%) 0 0/40px 40px}
+/* editorial blocks */
+.cols{display:grid;gap:clamp(22px,3vw,40px)}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.it{border-top:5px solid var(--to);padding-top:14px}
+.it.g{border-color:var(--ba)}
+.it h4{margin:0 0 6px;font-size:20px;color:var(--to);line-height:1.2}
+.it p{margin:0}
+.num{font-weight:700;font-size:clamp(34px,4.2vw,52px);line-height:1;color:var(--to);white-space:nowrap}
+.num+div{margin-top:6px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(22px,3vw,36px)}
+.hd .sts{display:flex;gap:6px;flex:none}
+.sub{margin-top:clamp(44px,6vw,80px)}
+.flat{padding:clamp(20px,2.5vw,30px);color:var(--cr)}
+.flat.t{background:var(--to)}.flat.g{background:var(--ba)}
+.flat b,.flat strong{color:var(--mu)}
+.flat h4{color:var(--mu);margin:0 0 8px;letter-spacing:.2em;text-transform:uppercase;font-size:15px}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;color:var(--ba);font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:0 10px 10px;border-bottom:3px solid var(--ba);vertical-align:bottom}
+td{padding:12px 10px;border-bottom:1.5px solid var(--to);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ba);font-weight:700}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:3px solid var(--ba)}
+.scroll{overflow-x:auto}
+/* figures */
+.fr{border:12px solid var(--mu);border-radius:28px;padding:clamp(14px,2vw,24px);background:var(--cr)}
+.figrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(22px,3vw,44px);align-items:center;margin-top:clamp(36px,5vw,64px)}
+.figrow.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.figrow.rev .fr{order:2}
+.figrow .tx{border-left:6px solid var(--to);padding-left:20px}
+.figrow .tx h3{color:var(--to)}
+.ft{font-weight:700;color:var(--ba);margin-bottom:12px;font-size:15px}
+.bars{display:grid;gap:7px}
+.br{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;cursor:default}
+.br .lb{text-align:right;color:var(--ba);font-weight:500;line-height:1.15}
+.br .tr{height:22px;display:flex}
+.br .tr i{display:block;height:100%;background:var(--mu);transition:width .8s ease}
+.br .tr i.hi{background:var(--to)}
+.br .v{font-weight:700;white-space:nowrap;font-size:14px}
+.stk .tr i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:var(--wh);overflow:hidden}
+.k1{background:var(--to)!important}.k2{background:var(--ba)!important}.k3{background:var(--mu)!important;color:var(--ba)!important}.k4{background:var(--ink)!important}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-bottom:12px}
+.leg span{display:flex;align-items:center;gap:6px}
+.leg i{width:14px;height:14px;display:inline-block}
+.cols7{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:8px;align-items:end;height:230px}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:13px}
+.col i{display:block;width:100%;max-width:64px;background:var(--mu);transition:height .8s ease}
+.col i.hi{background:var(--to)}
+.col b{font-size:14px}
+.col span{color:var(--ba);text-align:center;line-height:1.1}
+.fig{position:relative;height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.trio .br{grid-template-columns:minmax(0,1fr) auto}
+.trio .br .lb{display:none}
+.trio .names .br{grid-template-columns:1fr}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ba);color:var(--cr);padding:8px 12px;font-size:14px;max-width:280px;opacity:0;transition:opacity .12s;line-height:1.35}
+#tip.on{opacity:1}
+[data-tip]{cursor:help}
+/* quadro 1 */
+.q1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,.9fr);column-gap:72px;row-gap:14px;margin-top:20px}
+.q1 .hdr{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ba)}
+.q1 .ca{background:var(--cr);border:2px solid var(--ba);padding:16px 18px}
+.q1 .ca.t{background:var(--to);border-color:var(--to);color:var(--cr)}
+.q1 .ca.t h4{color:var(--mu)}
+.q1 .ca h4{margin:0 0 6px;font-size:20px;color:var(--to)}
+.q1 .ef{border:2px solid var(--ba);padding:12px 16px;position:relative}
+.q1 .ef b{display:block;font-size:17px}
+.q1 .ef span{font-size:15px}
+.q1 .de{background:var(--ba);color:var(--cr);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;position:relative}
+.q1 .ef::before,.q1 .de::before{content:"";position:absolute;right:100%;top:50%;width:62px;height:3px;margin-right:5px;background:var(--to);transform-origin:left;transform:scaleX(0);transition:transform .7s ease}
+.q1 .ef::after,.q1 .de::after{content:"";position:absolute;right:100%;top:50%;margin-top:-7px;margin-right:3px;border:8px solid transparent;border-left:12px solid var(--to);border-right:0;opacity:0;transition:opacity .3s .6s}
+.q1.in .ef::before,.q1.in .de::before{transform:scaleX(1)}
+.q1.in .ef::after,.q1.in .de::after{opacity:1}
+/* segment selector */
+.segbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.segbtns button{font:inherit;font-family:"Lilita One";font-size:26px;width:56px;height:56px;border:3px solid var(--ba);background:var(--cr);color:var(--ba);cursor:pointer}
+.segbtns button[aria-pressed=true]{background:var(--to);border-color:var(--to);color:var(--cr)}
+.segp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);border-top:5px solid var(--to);padding-top:22px}
+.segp h3{font-size:clamp(28px,3.6vw,42px);color:var(--to)}
+.segp .perf{font-size:19px;margin:8px 0 18px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px}
+.kv .num{font-size:clamp(22px,2.2vw,28px);white-space:normal}
+.br.solo{grid-template-columns:minmax(0,1fr)}.br.solo .lb,.br.solo .v{display:none}.br.solo .tr{height:28px}
+.kv div div{font-size:14px}
+.segp ul{margin:0;padding-left:20px}.segp li{margin-bottom:8px}
+.seg-on{outline:3px solid var(--to);outline-offset:2px}
+/* strategy */
+.smart{background:var(--to);color:var(--cr);padding:clamp(22px,3vw,36px);font-size:clamp(19px,1.9vw,24px);line-height:1.4}
+.smart h4{margin:0 0 10px;color:var(--mu);letter-spacing:.24em;font-size:15px;text-transform:uppercase}
+details{border-top:2px solid var(--to)}
+details:last-of-type{border-bottom:2px solid var(--to)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:16px 4px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .n{font-family:"Lilita One";font-size:30px;color:var(--to);width:1.4em}
+summary .t{font-weight:700;color:var(--ba);font-size:18px}
+summary .w{font-size:14px;color:var(--ink);white-space:nowrap}
+summary::after{content:"+";font-family:"Lilita One";font-size:30px;color:var(--to)}
+details[open] summary::after{content:"–"}
+details .why{padding:0 4px 18px calc(1.4em * 30 / 17 + 20px)}
+.why b{color:var(--to)}
+.ph{position:relative;border:18px solid var(--mu);border-radius:36px;overflow:hidden;aspect-ratio:4/5}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.chkp{background:repeating-conic-gradient(var(--ba) 0 25%,var(--wh) 0 50%) 0 0/96px 96px;padding:clamp(28px,4vw,56px)}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ctl{display:grid;gap:22px}
+.ctl label{display:block;font-weight:700;color:var(--ba);margin-bottom:6px}
+.ctl .row{display:flex;gap:12px;align-items:center}
+input[type=range]{flex:1;accent-color:var(--to);height:44px}
+input[type=number]{font:inherit;font-size:16px;width:8.5em;padding:10px 12px;border:2px solid var(--ba);background:var(--wh);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border:2px solid var(--ba);background:var(--cr);color:var(--ba);cursor:pointer;font-weight:700}
+.chips button:hover{background:var(--ba);color:var(--cr)}
+.out{border:12px solid var(--mu);border-radius:28px;padding:clamp(18px,2.5vw,30px)}
+.out .big{font-weight:700;font-size:clamp(40px,6vw,72px);line-height:1;white-space:nowrap}
+.pos{color:var(--ba)}.neg{color:var(--to)}
+.out table{margin-top:18px}
+.out td{border-bottom:1.5px solid var(--to)}
+.verdict{margin-top:14px;font-weight:700}
+/* footer */
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.prod{border-top:5px solid var(--mu);padding-top:14px;color:var(--cr)}
+.prod h4{font-family:"Lilita One";font-weight:400;text-transform:uppercase;font-size:24px;margin:0 0 6px;color:var(--mu)}
+.prod a{display:inline-flex;align-items:center;min-height:44px;color:var(--cr);font-weight:700}
+.prod .pend{display:inline-block;margin-top:10px;font-size:14px;border:2px dashed var(--mu);padding:6px 10px}
+footer{background:var(--ba);color:var(--cr)}
+footer h2{color:var(--cr)}footer h2 .g{color:var(--mu)}
+@media(max-width:900px){
+ .c3,.c4,.prods{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .figrow,.figrow.rev,.segp,.calc,.panel{grid-template-columns:minmax(0,1fr)}
+ .figrow.rev .fr{order:0}
+ .q1{grid-template-columns:minmax(0,1fr);column-gap:0}
+ .q1 .hdr:not(:first-child){display:none}
+ .q1 .ef::before,.q1 .ef::after,.q1 .de::before,.q1 .de::after{display:none}
+ .q1>*{grid-row:auto!important;grid-column:auto!important;order:var(--o,0)}
+ .q1 .ca{margin-top:14px}
+ .q1 .ef{margin-left:18px}
+ .q1 .de{margin-left:18px;justify-content:flex-start}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .c2,.c3,.c4,.prods,.trio,.kv{grid-template-columns:minmax(0,1fr)}
+ .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .op .wrap{grid-template-columns:minmax(0,1fr)}
+ .op .pic{width:60%;margin:0 auto}
+ .br{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto}
+ .hero .p{opacity:.35}
+ summary{grid-template-columns:auto minmax(0,1fr) auto}
+ summary .w{display:none}
+ details .why{padding-left:4px}
+ table{font-size:14px}
+ .stack td.r{text-align:start}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1.5px solid var(--to)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--ba);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.stack td:empty{display:none}
+ .hd .sts{display:none}
+ nav .logo{display:none}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="st" viewBox="0 0 100 100"><polygon points="50.0,0.0 59.3,21.5 79.4,9.5 74.3,32.4 97.6,34.5 80.0,50.0 97.6,65.5 74.3,67.6 79.4,90.5 59.3,78.5 50.0,100.0 40.7,78.5 20.6,90.5 25.7,67.6 2.4,65.5 20.0,50.0 2.4,34.5 25.7,32.4 20.6,9.5 40.7,21.5"/></symbol></svg>
+
+<header class="hero" id="topo">
+  <div class="chk"></div>
+  <img class="p p1" src="img/pizza_margherita.webp" alt="Pizza marguerita vista de cima">
+  <img class="p p2" src="img/pizza_neapolitan.webp" alt="Pizza napolitana com tomates-cereja e manjericão">
+  <div class="wrap in">
+    <div class="kick">Diagnóstico de CRM e clusterização da base</div>
+    <h1>Jurandir<span class="g">Pizza's</span></h1>
+    <div class="sts"><svg class="star"><use href="#st"/></svg><svg class="star" style="--s:38px"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div>
+    <div class="tag">– Proposta de CRM · Etapas 1 a 6 –</div>
+    <div class="who">Marcelo e Gabriella · Gestão de Dados Digitais · FAAP</div>
+  </div>
+  <div class="chk t"></div>
+</header>
+
+<nav aria-label="Etapas do trabalho">
+  <div class="wrap">
+    <a class="logo" href="#topo">JURANDIR <i>PIZZA'S</i></a>
+    <ul>
+      <li><a class="l" href="#etapa1">1 · Desafios</a></li>
+      <li><a class="l" href="#etapa2">2 · Dados e segmentos</a></li>
+      <li><a class="l" href="#etapa3">3 · Estratégia 1</a></li>
+      <li><a class="l" href="#etapa4">4 · Estratégia 2</a></li>
+      <li><a class="l" href="#etapa5">5 · Viabilidade</a></li>
+      <li><a class="l" href="#etapa6">6 · Premissas e IA</a></li>
+      <li><a class="l" href="#producoes">Produções</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<!-- ============ ETAPA 1 ============ -->
+<section id="etapa1" data-nav>
+  <div class="op"><div class="wrap">
+    <div><div class="k">ETAPA 1</div><h2>Entendimento<span class="g">dos desafios</span></h2>
+      <p class="lead">O problema central da Jurandir não é o sabor da pizza, mas o pós-compra.</p></div>
+    <div class="pic"><svg><use href="#st"/></svg><img src="img/pizza_mushroom.webp" alt="Pizza de cogumelos vista de cima"></div>
+  </div><div class="chk"></div></div>
+
+  <div class="wrap band">
+    <div class="hd"><h2>Síntese do<span class="g">problema</span></h2><div class="sts"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div></div>
+    <div class="cols c2">
+      <div class="lead">
+        <p><strong>O problema central não é o sabor da pizza, mas o pós-compra.</strong> O cliente sofre com atrasos nos dias de pico e, como a casa não registra nenhum contato, não há como trazê-lo de volta.</p>
+        <p>Concorrência, promoções agressivas e queda no gasto dos clientes são reais segundo o proprietário, mas não podem ser medidos com estes dados.</p>
+        <p><strong>Por isso, a proposta foca no que a Jurandir controla:</strong> relacionamento, operação e oferta.</p>
+      </div>
+      <div>
+        <div class="cols c2">
+          <div class="it g"><div class="num">20,2%</div><div>de recorrência</div></div>
+          <div class="it g"><div class="num">76,8%</div><div>dos pedidos em sexta e sábado</div></div>
+          <div class="it g"><div class="num">29 de 30</div><div>reclamações sobre prazo ou atendimento</div></div>
+          <div class="it g"><div class="num">R$ 73,97</div><div>de ticket, parado</div></div>
+        </div>
+        <p class="src">Base: 198 pedidos de 163 clientes, de 02/08 a 22/10/2023.</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h2>Briefing x<span class="g">base de vendas</span></h2>
+      <p class="lead" style="margin-top:16px">A imagem do proprietário se confirma em parte: a pizza é bem avaliada, mas o diferencial vende pouco e o motoboy próprio não evita atrasos.</p>
+      <table class="stack"><thead><tr><th>O briefing diz</th><th>O que a base mostra</th></tr></thead><tbody>
+        <tr><td>Pizzaria da Zona Leste</td><td>67,2% dos pedidos são da Zona Leste; um terço vem do Limão e de outras cidades</td></tr>
+        <tr><td>Público 30+, classes B e C</td><td>Não pode ser confirmado: a base não tem idade, gênero nem renda</td></tr>
+        <tr><td>Frango Catupiry é o diferencial</td><td>Nota 5 em todos os 6 pedidos, mas é só o 9º sabor em vendas (3%)</td></tr>
+        <tr><td>Motoboy próprio</td><td>24 das 30 reclamações são de atraso, no pico (15) ou por distância (9)</td></tr>
+        <tr><td>Evita o iFood</td><td>Nenhum pedido por aplicativo; WhatsApp 56,1%, telefone 31,8%, balcão 12,1%</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="sub">
+      <h2>O tamanho de<span class="g">cada desafio</span></h2>
+      <p class="lead" style="margin-top:16px">Dos 12 itens do briefing, 8 têm evidência direta na base, 1 é parcial e 3 (concorrência, promoções e gasto dos clientes) não podem ser medidos.</p>
+      <table class="stack"><thead><tr><th>Desafio</th><th>O dado-chave</th><th>Tamanho</th></tr></thead><tbody>
+        <tr><td>Aumentar a recorrência</td><td>33 de 163 clientes (20,2%) voltaram; 94 estão parados há mais de 50 dias</td><td>Grande</td></tr>
+        <tr><td>Aproximar os fiéis</td><td>Os 19 fiéis (segmento A) valem R$ 147 cada e nenhum comprou em outubro</td><td>Urgente</td></tr>
+        <tr><td>Melhorar a avaliação</td><td>Nota média 3,59; 29 de 30 reclamações são de prazo ou atendimento</td><td>Grande</td></tr>
+        <tr><td>Dias vazios</td><td>76,8% dos pedidos em sexta e sábado; 53 dos 82 dias sem venda</td><td>Grande</td></tr>
+        <tr><td>Aumentar o ticket</td><td>Uma pizza por pedido, sem adicionais registrados</td><td>Grande</td></tr>
+        <tr><td>Marketing e indicação</td><td>Nenhum telefone, e-mail, consentimento ou origem do cliente</td><td>Médio</td></tr>
+        <tr><td>Margem de 10% na carne</td><td>Sabores com carne são 25,8% dos pedidos; a Portuguesa é a favorita dos fiéis</td><td>Limita descontos</td></tr>
+        <tr><td>Evitar o iFood</td><td>Nenhum pedido por aplicativo; WhatsApp já tem 56,1%</td><td>Já atendido</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="sub">
+      <h2>Três causas<span class="g">por trás dos desafios</span></h2>
+      <p class="small" style="margin-top:12px">Quadro 1 – Causas prováveis (hipóteses da dupla), efeitos na base e desafios do briefing. A falta de um canal próprio é a causa que trava mais coisas.</p>
+      <div class="q1" id="q1">
+        <div class="hdr" style="grid-column:1">Causa provável</div><div class="hdr" style="grid-column:2">O que a base mostra</div><div class="hdr" style="grid-column:3">Desafio</div>
+        <div class="ca" style="grid-column:1;grid-row:2/4;--o:1"><h4>Operação no pico</h4>Pedidos e entregas concentrados em sexta e sábado</div>
+        <div class="ca t" style="grid-column:1;grid-row:4/6;--o:6"><h4>Sem canal próprio</h4>Nenhum contato, consentimento ou origem registrados</div>
+        <div class="ca" style="grid-column:1;grid-row:6/7;--o:11"><h4>Pedido sem variação</h4>1 pizza, sem adicionais</div>
+        <div class="ef" style="grid-column:2;grid-row:2;--o:2"><b>Atraso e atendimento</b><span>29 de 30 reclamações</span></div>
+        <div class="ef" style="grid-column:2;grid-row:3;--o:4"><b>Venda concentrada</b><span>76,8% sex/sáb; 53 dias sem venda</span></div>
+        <div class="ef" style="grid-column:2;grid-row:4;--o:7"><b>Cliente não volta</b><span>20,2% recorrentes; 94 parados</span></div>
+        <div class="ef" style="grid-column:2;grid-row:5;--o:9"><b>Sem como falar com o cliente</b><span>Nenhum telefone ou e-mail na base</span></div>
+        <div class="ef" style="grid-column:2;grid-row:6;--o:12"><b>Ticket parado</b><span>R$ 73,97, preço de tabela</span></div>
+        <div class="de" style="grid-column:3;grid-row:2;--o:3">Melhorar a avaliação</div>
+        <div class="de" style="grid-column:3;grid-row:3;--o:5">Ocupar os dias vazios</div>
+        <div class="de" style="grid-column:3;grid-row:4;--o:8">Recorrência e fiéis</div>
+        <div class="de" style="grid-column:3;grid-row:5;--o:10">Marketing e indicação</div>
+        <div class="de" style="grid-column:3;grid-row:6;--o:13">Aumentar o ticket</div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h2>Pontos fortes<span class="g">a aproveitar</span></h2>
+      <div class="cols c3" style="margin-top:28px">
+        <div class="it"><h4>Produto aprovado</h4><p>Só 1 das 30 reclamações é sobre a pizza; o Frango Catupiry tem nota 5 em todos os pedidos.</p></div>
+        <div class="it"><h4>Canal próprio</h4><p>O WhatsApp já recebe 56,1% dos pedidos, sem custo de plataforma.</p></div>
+        <div class="it"><h4>Recompra rápida</h4><p>Quem volta, volta em 17 dias (mediana): janela curta e previsível.</p></div>
+        <div class="it"><h4>Recorrentes valem o dobro</h4><p>R$ 147 por cliente recorrente, contra R$ 75 de quem comprou uma vez.</p></div>
+        <div class="it"><h4>Mercado no Limão</h4><p>Menor taxa de reclamação (5,9%) e maior recorrência (25,9%), mesmo longe da loja.</p></div>
+        <div class="it"><h4>Clientes dos dias fracos</h4><p>O segmento F (31 clientes) comprou só fora do pico, sem reclamação.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h2>O que o CRM<span class="g">resolve primeiro</span></h2>
+      <div class="cols c2" style="margin-top:28px">
+        <div class="flat t"><h4>1. Resolve com a base atual</h4>Fiéis, recorrência, dias vazios e avaliação. Falta só o canal para falar com os clientes.</div>
+        <div class="flat g"><h4>2. Depende de coletar dados</h4>Marketing, indicação e ticket médio: sem contato, origem e adicionais, não há como agir nem medir.</div>
+        <div class="it"><h4>3. Restrições a respeitar</h4><p>Sem desconto em sabor com carne (margem de 10%) e sem iFood.</p></div>
+        <div class="it"><h4>4. Fora do alcance da base</h4><p>Concorrência, promoções e gasto dos clientes: a resposta é relacionamento e entrega no prazo, não guerra de preços.</p></div>
+      </div>
+      <p class="lead" style="margin-top:24px"><strong style="color:var(--to)">Dentro do grupo 1, a urgência são os fiéis:</strong> o grupo que mais vale não fez nenhum pedido em outubro.</p>
+    </div>
+
+    <div class="sub">
+      <h2>Cinco condições<span class="g">para as estratégias</span></h2>
+      <div class="cols c2" style="margin-top:28px">
+        <div class="it g"><h4>1. Começar pela coleta de contato</h4><p>Sem telefone e consentimento, nenhuma ação chega ao cliente nem pode ser medida.</p></div>
+        <div class="it g"><h4>2. Agir dentro da janela de 21 dias</h4><p>É nela que acontecem 75,8% das recompras.</p></div>
+        <div class="it g"><h4>3. Não depender só do WhatsApp</h4><p>Quase metade dos pedidos dos fiéis (47%) chega por telefone.</p></div>
+        <div class="it g"><h4>4. Proteger a margem</h4><p>Nenhum desconto em sabor com carne.</p></div>
+        <div class="it g"><h4>5. Tratar a entrega como marketing</h4><p>24 das 30 reclamações são de atraso: mais pedidos no pico sem resolver a entrega gera mais reclamação.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ETAPA 2 ============ -->
+<section id="etapa2" data-nav>
+  <div class="op"><div class="wrap">
+    <div><div class="k">ETAPA 2</div><h2>Mapeamento e<span class="g">clusterização</span></h2>
+      <p class="lead">A base registra o que o cliente compra, não como falar com ele.</p></div>
+    <div class="pic"><svg><use href="#st"/></svg><img src="img/pizza_margherita.webp" alt="Pizza marguerita vista de cima"></div>
+  </div><div class="chk"></div></div>
+
+  <div class="wrap band">
+    <div class="hd"><h2>Seis<span class="g">conclusões</span></h2></div>
+    <div class="cols c3">
+      <div class="it"><h4>1. A base não permite contato</h4><p>18 campos por pedido, nenhum de contato ou demografia; o nome é o único identificador.</p></div>
+      <div class="it"><h4>2. Pouca gente volta, mas volta rápido</h4><p>33 clientes (20,2%) compraram em duas datas; 75,8% voltaram em até 21 dias.</p></div>
+      <div class="it"><h4>3. Venda concentrada e em queda</h4><p>Sexta e sábado somam 76,8% dos pedidos; a média cai de 3,6 para 0,9 pedido por dia de agosto a outubro.</p></div>
+      <div class="it"><h4>4. Problema de operação, não de produto</h4><p>29 das 30 reclamações são de prazo ou atendimento.</p></div>
+      <div class="it"><h4>5. Sete segmentos de valor diferente</h4><p>Os recorrentes (A e B) são 19,6% dos clientes e geram 31,9% da receita.</p></div>
+      <div class="it"><h4>6. Receita parada</h4><p>Os 94 clientes sem comprar há mais de 50 dias geraram R$ 7.990,20 (54,6% da receita).</p></div>
+    </div>
+
+    <div class="sub">
+      <h2>A base<span class="g">analisada</span></h2>
+      <div class="cols c3" style="margin-top:28px">
+        <div class="it g"><div class="num">198</div><div>pedidos (uma pizza inteira por pedido)</div></div>
+        <div class="it g"><div class="num">163</div><div>clientes</div></div>
+        <div class="it g"><div class="num">82 dias</div><div>02/08 a 22/10/2023, com venda em 29</div></div>
+        <div class="it g"><div class="num">R$ 14.645,20</div><div>de receita</div></div>
+        <div class="it g"><div class="num">R$ 73,97</div><div>de ticket médio (R$ 69,90 a R$ 89,90)</div></div>
+        <div class="it g"><div class="num">22/10/2023</div><div>data de corte, último dia com venda</div></div>
+      </div>
+      <div class="flat g" style="margin-top:28px"><strong>Método.</strong> Só a planilha do cliente, sem dados externos. Limpeza (cabeçalho repetido, "Móoca", região criada a partir da cidade), cruzamentos e testes estatísticos em Python. Recorrente = comprou em duas datas diferentes.</div>
+    </div>
+
+    <div class="sub">
+      <h2>O que a base<span class="g">registra e o que falta</span></h2>
+      <div class="cols c3" style="margin-top:28px">
+        <div class="it g"><h4 style="color:var(--ba)">Registra bem</h4><p>Transação: data, dia, valor<br>Canal e pagamento<br>Satisfação, reclamação e motivo</p></div>
+        <div class="it" style="border-color:var(--mu)"><h4 style="color:var(--ba)">Parcial</h4><p>Identificação: só o nome<br>Geografia: zona mal codificada<br>Produto: 1 pizza, sem adicionais</p></div>
+        <div class="it"><h4>Ausente</h4><p>Contato (telefone, e-mail)<br>Perfil (idade, gênero, renda)<br>Origem do cliente</p></div>
+      </div>
+      <p class="lead" style="margin-top:26px"><strong style="color:var(--to)">Para fazer CRM falta:</strong> telefone com consentimento, número de pedido e código de cliente, tempo de entrega, adicionais, cupom usado e origem do cliente. Sem eles, nenhuma ação de recompra pode ser feita nem medida.</p>
+    </div>
+
+    <div class="sub">
+      <h2>Panorama<span class="g">da base</span></h2>
+      <div class="cols c3" style="margin-top:28px">
+        <div class="it g"><div class="num">20,2%</div><div>clientes recorrentes (33 de 163)</div></div>
+        <div class="it g"><div class="num">11,7%</div><div>ativos nos últimos 21 dias (19)</div></div>
+        <div class="it g"><div class="num">57,7%</div><div>parados há mais de 50 dias (94)</div></div>
+        <div class="it g"><div class="num">R$ 147,10</div><div>por recorrente, contra R$ 75,31 na compra única</div></div>
+        <div class="it g"><div class="num">3,59</div><div>nota média (notas 4 e 5: 59,1%)</div></div>
+        <div class="it g"><div class="num">15,2%</div><div>pedidos com reclamação (30)</div></div>
+        <div class="it g"><div class="num">76,8%</div><div>pedidos em sexta e sábado</div></div>
+        <div class="it g"><div class="num">56,1%</div><div>pedidos por WhatsApp</div></div>
+        <div class="it g"><div class="num">67,2%</div><div>pedidos da Zona Leste</div></div>
+      </div>
+    </div>
+
+    <div class="figrow">
+      <div class="fr"><div class="ft">Pedidos por sabor</div><div class="bars" id="cSab"></div><div class="src">Figura 1 · Fonte: Base Clientes | Jurandir Pizzas, 198 pedidos de 163 clientes, 02/08 a 22/10/2023.</div></div>
+      <div class="tx"><h3>Pedidos por sabor</h3><p>O Frango Catupiry, diferencial do briefing, é só o 9º sabor em vendas.</p><p>Mussarela e Portuguesa somam 46% dos pedidos.</p></div>
+    </div>
+    <div class="figrow rev">
+      <div class="fr"><div class="ft">Pedidos por dia da semana</div><div class="cols7" id="cDia"></div><div class="src">Figura 4 · Barras: pedidos no período; abaixo, pedidos por dia de calendário. Mesma fonte.</div></div>
+      <div class="tx"><h3>Pedidos por dia da semana</h3><p>Sexta e sábado têm 6,3 pedidos por dia; de terça a quinta e no domingo, de 0,4 a 1,3.</p><p>Nenhum pedido na segunda-feira.</p></div>
+    </div>
+    <div class="figrow">
+      <div class="fr"><div class="ft">Pedidos por semana (semana começa na segunda)</div><div class="fig" id="cSem"><svg role="img" aria-label="Linha de pedidos por semana, de 32 na semana de 31/07 a 7 na semana de 16/10"></svg></div><div class="src">Figura 5 · A primeira semana começa a contar em 02/08. Mesma fonte.</div></div>
+      <div class="tx"><h3>Pedidos por semana</h3><p>O volume cai de agosto a outubro, alternando semanas fortes (22 a 42 pedidos) e fracas (5 a 10).</p></div>
+    </div>
+    <div class="figrow rev">
+      <div class="fr"><div class="ft">Motivos de reclamação</div><div class="leg"><span><i class="k1"></i>Sexta ou sábado</span><span><i class="k3"></i>Outros dias</span></div><div class="bars stk" id="cMot"></div><div class="src">Figura 7 · 30 reclamações. Mesma fonte.</div></div>
+      <div class="tx"><h3>Motivos de reclamação</h3><p>Quase todas as reclamações são de atraso ou atendimento.</p><p>No pico, o problema é atraso; nos dias fracos, atendimento.</p></div>
+    </div>
+    <div class="figrow">
+      <div class="fr"><div class="ft">Regiões de entrega</div><div class="trio" id="cReg"></div><div class="src">Figura 8 · Recorrência calculada sobre os clientes de cada região. Mesma fonte.</div></div>
+      <div class="tx"><h3>Regiões de entrega</h3><p>O Limão tem a menor taxa de reclamação (5,9%) e a maior recorrência (25,9%).</p><p>O problema de raio está nas outras cidades.</p></div>
+    </div>
+    <div class="figrow rev">
+      <div class="fr"><div class="ft">Dias entre a primeira e a segunda compra (33 clientes)</div><div class="cols7" id="cGap" style="--n:8"></div><div class="src">Figura 10 · Em vermelho, até 21 dias. Mesma fonte.</div></div>
+      <div class="tx"><h3>Intervalo de recompra</h3><p>25 dos 33 clientes recorrentes voltaram em até 21 dias.</p><p>Depois disso, a recompra fica rara.</p></div>
+    </div>
+
+    <div class="sub panel">
+      <div>
+        <h2>Como agrupamos<span class="g">os clientes</span></h2>
+        <p class="lead" style="margin-top:18px"><strong>K-means</strong> sobre 8 características de cada cliente, padronizadas para pesarem igual:</p>
+        <div class="cols c2" style="gap:6px 24px">
+          <p>★ Recência</p><p>★ Frequência</p><p>★ Ticket médio</p><p>★ Nota média</p><p>★ Se já reclamou</p><p>★ Parcela de sabores premium</p><p>★ Parcela de pedidos em sex/sáb</p><p>★ Se mora fora da Zona Leste</p>
+        </div>
+        <p class="small">Testamos de 3 a 10 grupos; a separação quase não muda (silhueta de 0,24 a 0,29), então escolhemos 7 pela utilidade. Estabilidade de 0,73. A silhueta de 0,275 é baixa: os segmentos organizam a estratégia, mas não são grupos naturais bem separados.</p>
+      </div>
+      <div class="ph"><img src="img/foto_maos.jpg" alt="Mãos dividindo fatias de pizza numa mesa"></div>
+    </div>
+
+    <div class="sub" id="segs">
+      <h2>Os sete<span class="g">segmentos</span></h2>
+      <p class="lead" style="margin-top:16px">Clique em uma letra para ver o perfil do segmento. Os gráficos abaixo destacam o segmento escolhido.</p>
+      <div class="segbtns" role="group" aria-label="Escolha um segmento" id="segBtns"></div>
+      <div class="segp" id="segPanel" aria-live="polite"></div>
+    </div>
+
+    <div class="figrow">
+      <div class="fr"><div class="ft">% dos clientes x % da receita</div><div class="leg"><span><i class="k3"></i>% dos clientes</span><span><i class="k1"></i>% da receita</span></div><div class="bars" id="cCR"></div><div class="src">Figura 11 · Mesma fonte; segmentos por K-means, 7 grupos.</div></div>
+      <div class="tx"><h3>Clientes x receita</h3><p>A e B são 19,6% dos clientes e geram 31,9% da receita.</p><p>Cada recorrente vale cerca do dobro de um cliente de compra única.</p></div>
+    </div>
+    <div class="figrow rev">
+      <div class="fr"><div class="ft">Clientes por tempo desde a última compra</div><div class="leg"><span><i class="k2"></i>Ativos (até 21 dias)</span><span><i class="k3"></i>Esfriando (22 a 50)</span><span><i class="k1"></i>Parados (mais de 50)</span></div><div class="bars stk" id="cRecen"></div><div class="src">Figura 12 · Data de corte 22/10/2023.</div></div>
+      <div class="tx"><h3>Segmentos por recência</h3><p>Só 19 clientes compraram nos últimos 21 dias.</p><p>D tem 33 clientes parados há mais de 50 dias; A e F estão esfriando.</p></div>
+    </div>
+    <div class="figrow">
+      <div class="fr"><div class="ft">Pedidos por dia de calendário, por mês</div><div class="leg"><span><i class="k3"></i>Agosto</span><span><i class="k2"></i>Setembro</span><span><i class="k1"></i>Outubro (até 22/10)</span></div><div class="bars" id="cMes"></div><div class="src">Figura 14 · Agosto e setembro: 30 dias; outubro: 22 dias. Vale se a base registrar todas as vendas.</div></div>
+      <div class="tx"><h3>Quem caiu e quem subiu</h3><p>Os fiéis (A) não fizeram nenhum pedido em outubro.</p><p>D é o único segmento que cresce de setembro para outubro.</p></div>
+    </div>
+    <div class="figrow rev">
+      <div class="fr"><div class="ft">Canal de venda por segmento (% dos pedidos)</div><div class="leg"><span><i class="k1"></i>WhatsApp</span><span><i class="k2"></i>Telefone</span><span><i class="k3"></i>Balcão</span></div><div class="bars stk" id="cCan"></div><div class="src">Figura 17 · Mesma fonte.</div></div>
+      <div class="tx"><h3>Canal por segmento</h3><p>Os fiéis pedem mais por telefone (47%) do que por WhatsApp (42%).</p><p>Uma ação só no WhatsApp não alcança metade deles.</p></div>
+    </div>
+    <div class="figrow">
+      <div class="fr"><div class="ft">Motivos de reclamação por segmento (nº de reclamações)</div><div class="leg"><span><i class="k1"></i>Atraso no pico</span><span><i class="k2"></i>Raio de entrega</span><span><i class="k3"></i>Atendimento</span><span><i class="k4"></i>Qualidade</span></div><div class="bars stk" id="cMS"></div><div class="src">Figura 19 · A, D, E e F não têm reclamações (critério da clusterização).</div></div>
+      <div class="tx"><h3>Motivos por segmento</h3><p>Atrasos aparecem tanto em B, que voltou, quanto em C, que sumiu.</p><p>A diferença está no atendimento: 4 dos 5 casos são de C (um indício).</p></div>
+    </div>
+    <div class="figrow rev">
+      <div class="fr"><div class="ft">Receita dos clientes parados há mais de 50 dias</div><div class="bars" id="cRis"></div><div class="src">Figura 22 · Total: R$ 7.990,20 de 94 clientes.</div></div>
+      <div class="tx"><h3>Receita em risco</h3><p>D é o segmento com mais receita parada: R$ 2.410,70, de 33 clientes sem comprar há mais de 50 dias.</p></div>
+    </div>
+
+    <div class="sub">
+      <h2>Ponto de partida<span class="g">por segmento</span></h2>
+      <div style="margin-top:24px"><table id="tBase" class="stack"><thead><tr><th>Segmento</th><th class="r">Receita por cliente</th><th class="r">Nota média</th><th class="r">Ativos (até 21 dias)</th><th class="r">Esfriando (22 a 50)</th><th class="r">Parados (+50)</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ETAPA 3 ============ -->
+<section id="etapa3" data-nav>
+  <div class="op"><div class="wrap">
+    <div><div class="k">ETAPAS 3 E 4 · ESTRATÉGIA 1</div><h2>Gente de verdade,<span class="g">pizza de verdade</span></h2>
+      <p class="lead">Mostrar a pizzaria real e transformar cada vídeo em contato.</p></div>
+    <div class="pic"><svg><use href="#st"/></svg><img src="img/pizza_neapolitan.webp" alt="Pizza napolitana vista de cima"></div>
+  </div><div class="rib g"><div class="st"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div><span>– Gente de verdade, pizza de verdade –</span><div class="st"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div></div></div>
+
+  <div class="wrap band">
+    <h2>Por que ela<span class="g">existe</span></h2>
+    <div class="cols c3" style="margin-top:28px">
+      <div class="it"><h4>O problema</h4><p>A pizza é o ponto forte (só 1 das 30 reclamações é sobre ela), mas o Instagram da pizzaria usa imagens de IA, o que contradiz a promessa de "pizza de verdade". E a base não tem telefone nem origem do cliente: hoje não existe como fazer CRM.</p></div>
+      <div class="it"><h4>A ideia</h4><p>Mostrar a pizzaria real, com o Seu Jurandir, a esposa e o pizzaiolo, em fotos e vídeos. Cada vídeo termina com um convite para chamar no WhatsApp, e uma página de cadastro registra contato, bairro, origem e consentimento.</p></div>
+      <div class="it"><h4>O diferencial</h4><p>O Frango com Catupiry tem nota 5 em todos os pedidos, mas é só 3,0% das vendas. Ele vira o produto de indicação, sempre a preço cheio, porque é sabor com carne (margem de 10%): o ganho buscado é reputação, não margem.</p></div>
+    </div>
+    <div class="flat g" style="margin-top:26px"><strong>Desafios que resolve:</strong> iniciar uma ação de marketing, melhorar a avaliação e gerar indicação.</div>
+
+    <div class="sub panel">
+      <div>
+        <div class="smart"><h4>Objetivo SMART</h4>Em 90 dias, trocar todas as imagens de IA do Instagram por conteúdo real com o Seu Jurandir e a equipe, captar 120 contatos no WhatsApp e levar o Frango com Catupiry de 3,0% para 5% dos pedidos.</div>
+        <div class="cols c2" style="margin-top:26px">
+          <div class="it g"><h4 style="color:var(--ba)">Público</h4><p>Novos clientes da Zona Leste e os segmentos D (50 clientes de compra única) e E (27 de fora da Zona Leste).</p></div>
+          <div class="it g"><h4 style="color:var(--ba)">Canal</h4><p>Instagram como vitrine e WhatsApp para o pedido.</p></div>
+        </div>
+      </div>
+      <div class="ph"><img src="img/foto_fatias.jpg" alt="Duas fatias de pizza sobre toalha listrada verde e branca"></div>
+    </div>
+
+    <div class="sub">
+      <h2>Ações da<span class="g">estratégia 1</span></h2>
+      <p class="small" style="margin:12px 0 18px">Clique em cada ação para ver o porquê.</p>
+      <div id="acE1"></div>
+    </div>
+  </div>
+  <div class="rib"><div class="st"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div><span>Ousadia: o próprio dono responde reclamação em vídeo e a marca assume o tamanho pequeno como valor</span><div class="st"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div></div>
+</section>
+
+<!-- ============ ETAPA 4 ============ -->
+<section id="etapa4" data-nav>
+  <div class="wrap band">
+    <div class="hd"><h2>Estratégia 2<span class="g">Freguês do Seu Jurandir</span></h2><div class="sts"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div></div>
+    <div class="cols c3">
+      <div class="it"><h4>O problema</h4><p>Só 20,2% dos clientes voltaram, mas eles geram 33,1% da receita. Sexta e sábado concentram 76,8% dos pedidos e todos os 15 atrasos de pico, com só três pessoas trabalhando, enquanto terça a quinta e domingo ficam quase vazios.</p></div>
+      <div class="it"><h4>A ideia</h4><p>Montar uma lista de fregueses no WhatsApp, com consentimento, e lembrar o cliente na janela em que ele costuma voltar (cerca de 17 dias), já com horário marcado para o fim de semana.</p></div>
+      <div class="it"><h4>Como ajuda</h4><p>O horário marcado distribui os pedidos do pico e reduz o atraso. O Domingo da Família leva pedidos para os dias fracos, e o Cartão do Freguês premia quem volta.</p></div>
+    </div>
+    <div class="flat g" style="margin-top:26px"><strong>Desafios que resolve:</strong> recorrência, fidelização, dias vazios, ticket médio e avaliação, sem usar iFood.</div>
+
+    <div class="sub smart"><h4>Objetivo SMART</h4>Em 90 dias, usar uma lista de WhatsApp com consentimento para levar a recorrência de 20,2% para 30%, reduzir a taxa de atraso no pico de 9,9% para até 3% e chegar a 3 pedidos por dia nos dias fracos.</div>
+    <div class="cols c4" style="margin-top:30px">
+      <div class="it g"><div class="num">33,1%</div><div>da receita vem dos 20,2% que voltaram</div></div>
+      <div class="it g"><div class="num">17 dias</div><div>é o intervalo de quem volta, pelo mesmo canal (97%)</div></div>
+      <div class="it g"><div class="num">15 atrasos</div><div>todos no pico de sexta e sábado</div></div>
+      <div class="it g"><div class="num">0,4 a 1,3</div><div>pedido por dia de terça a quinta e no domingo</div></div>
+    </div>
+    <p class="lead" style="margin-top:24px"><strong>Canal:</strong> WhatsApp Business, mais telefone para os fiéis.</p>
+
+    <div class="sub">
+      <h2>Ações e<span class="g">público</span></h2>
+      <p class="small" style="margin:12px 0 18px">Clique em cada ação para ver o porquê.</p>
+      <div id="acE2"></div>
+    </div>
+  </div>
+  <div class="rib g"><div class="st"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div><span>Ousadia: "pizza boa não tem pressa, mas tem hora marcada"</span><div class="st"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div></div>
+</section>
+
+<!-- ============ ETAPA 5 ============ -->
+<section id="etapa5" data-nav>
+  <div class="op"><div class="wrap">
+    <div><div class="k">ETAPA 5</div><h2>Viabilidade<span class="g">do plano</span></h2>
+      <p class="lead">As duas estratégias cabem numa equipe de três pessoas.</p></div>
+    <div class="pic"><svg><use href="#st"/></svg><img src="img/pizza_mushroom.webp" alt="Pizza de cogumelos vista de cima"></div>
+  </div><div class="chk"></div></div>
+
+  <div class="wrap band">
+    <h2>Equipe e<span class="g">custo em 90 dias</span></h2>
+    <div class="cols c3" style="margin-top:28px">
+      <div class="it"><h4>Seu Jurandir</h4><p>Vídeos, áudios e ligações (cerca de 1h30 por semana)</p></div>
+      <div class="it"><h4>Esposa</h4><p>Filma e cuida do WhatsApp (cerca de 2h)</p></div>
+      <div class="it"><h4>Pizzaiolo</h4><p>Aparece nos vídeos do forno</p></div>
+    </div>
+    <div class="cols c3" style="margin-top:30px">
+      <div class="flat t"><div class="num" style="color:var(--cr)">R$ 3.170</div><div>custo total: motoboy (26 noites × R$ 120) e tripé (R$ 50)</div></div>
+      <div class="it g"><div class="num">143</div><div>pedidos extras, aproximadamente, pagam o custo (margem hipotética de 30%)</div></div>
+      <div class="it g"><div class="num">96</div><div>pedidos extras: meta aproximada dos dias fracos em 90 dias, cerca de R$ 7.100 em receita</div></div>
+    </div>
+    <p class="small" style="margin-top:16px">WhatsApp Business, Instagram e celular custam R$ 0. A conta é de receita, não de lucro.</p>
+
+    <div class="sub">
+      <h2>Painel de<span class="g">indicadores</span></h2>
+      <p class="small" style="margin:12px 0 16px">Painel único, atualizado toda segunda.</p>
+      <table><thead><tr><th>Indicador</th><th class="r">Partida</th><th class="r">Meta 90 dias</th></tr></thead><tbody>
+        <tr><td>Recorrência</td><td class="r">20,2%</td><td class="r">30%</td></tr>
+        <tr><td>Clientes ativos (21 dias)</td><td class="r">11,7%</td><td class="r">25%</td></tr>
+        <tr><td>Atraso no pico</td><td class="r">9,9% (15 em 152)</td><td class="r">até 3%</td></tr>
+        <tr><td>Pedidos por dia nos dias fracos</td><td class="r">0,4 a 1,3</td><td class="r">3</td></tr>
+        <tr><td>Ticket médio</td><td class="r">R$ 73,97</td><td class="r">R$ 80</td></tr>
+        <tr><td>Nota média</td><td class="r">3,59</td><td class="r">3,9</td></tr>
+        <tr><td>Frango Catupiry nos pedidos</td><td class="r">3,0%</td><td class="r">5%</td></tr>
+        <tr><td>Contatos captados</td><td class="r">0</td><td class="r">120</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="sub">
+      <h2>Cartão do Freguês:<span class="g">cortesia na 5ª pizza</span></h2>
+      <div class="cols c4" style="margin-top:28px">
+        <div class="it"><h4>1. Quem participa</h4><p>Os fiéis (A) e quem reclamou e voltou (B): 32 clientes que valem R$ 147 cada, contra R$ 75 de quem comprou uma vez.</p></div>
+        <div class="it"><h4>2. Como entra</h4><p>O cliente aceita entrar na lista do Freguês do Seu Jurandir no WhatsApp, e cada pizza comprada fica registrada no cadastro.</p></div>
+        <div class="it"><h4>3. A recompensa</h4><p>Na 5ª pizza comprada, a pizza é cortesia da casa, sempre de um sabor sem carne, para não mexer na margem de 10%.</p></div>
+        <div class="it"><h4>4. Como medir</h4><p>Recorrência (de 20,2% para 30%) e pedidos com cliente cadastrado, acompanhados no painel toda segunda.</p></div>
+      </div>
+      <div class="flat t" style="margin-top:26px">Na base, ninguém comprou mais de duas vezes em 82 dias: o cartão dá ao freguês um motivo para voltar.</div>
+    </div>
+
+    <div class="sub" id="calc">
+      <h2>Calculadora<span class="g">do cartão</span></h2>
+      <p class="lead" style="margin-top:16px">Se o cliente compraria 2 pizzas de qualquer jeito, a cortesia na 5ª exige 2 pizzas pagas a mais; na 4ª, só 1. Mude os valores e veja quando a cortesia se paga.</p>
+      <div class="calc" style="margin-top:24px">
+        <div class="ctl">
+          <div><label for="m">Margem das pizzas: <span id="mv">30%</span></label>
+            <div class="row"><input type="range" id="m" min="5" max="70" step="1" value="30" aria-describedby="mh"></div>
+            <div class="chips"><button type="button" data-m="10">10% (sabor com carne)</button><button type="button" data-m="30">30% (hipótese da Etapa 5)</button><button type="button" data-m="34">34% (acima do empate)</button></div>
+            <p class="small" id="mh" style="margin-top:6px">A margem dos sabores sem carne não é conhecida; 30% é a hipótese usada no trabalho.</p></div>
+          <div><label for="T">Ticket das pizzas pagas (R$)</label><input type="number" id="T" min="1" step="0.01" value="73.97" inputmode="decimal">
+            <div class="chips"><button type="button" data-t="73.97">Ticket médio (R$ 73,97)</button></div></div>
+          <div><label for="F">Preço da pizza de cortesia (R$)</label><input type="number" id="F" min="1" step="0.01" value="73.97" inputmode="decimal">
+            <div class="chips"><button type="button" data-f="73.97">Ticket médio (R$ 73,97)</button><button type="button" data-f="69.90">Mais barata (R$ 69,90)</button></div></div>
+        </div>
+        <div class="out" aria-live="polite">
+          <div class="ft">Saldo por cartão completo, cortesia na 5ª pizza</div>
+          <div class="big" id="sal5"></div>
+          <div class="verdict" id="ver5"></div>
+          <table><tbody>
+            <tr><td>Custo da pizza de cortesia (1 − m) × F</td><td class="r" id="cust"></td></tr>
+            <tr><td>Lucro das 2 pizzas extras 2 × m × T</td><td class="r" id="luc5"></td></tr>
+            <tr><td>Margem mínima para empatar na 5ª</td><td class="r" id="min5"></td></tr>
+            <tr><td>Receita extra por freguês (2 pizzas)</td><td class="r" id="rec5"></td></tr>
+            <tr><td>Se fosse na 4ª pizza (1 extra): saldo</td><td class="r" id="sal4"></td></tr>
+            <tr><td>Margem mínima para empatar na 4ª</td><td class="r" id="min4"></td></tr>
+          </tbody></table>
+          <p class="small" style="margin-top:12px">Regra: a 5ª se paga quando 2·m·T ≥ (1 − m)·F. Conta de mínimo: se o cartão trouxer o cliente mais vezes, o ganho cresce.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ETAPA 6 ============ -->
+<section id="etapa6" data-nav>
+  <div class="op"><div class="wrap">
+    <div><div class="k">ETAPA 6</div><h2>Premissas e<span class="g">limitações</span></h2>
+      <p class="lead">O que supomos, o que a base não diz e como usamos IA.</p></div>
+    <div class="pic"><svg><use href="#st"/></svg><img src="img/pizza_margherita.webp" alt="Pizza marguerita vista de cima"></div>
+  </div><div class="chk"></div></div>
+
+  <div class="wrap band">
+    <h2>Premissas<span class="g">do grupo</span></h2>
+    <table class="stack" style="margin-top:24px"><thead><tr><th>Premissa</th><th>Se estiver errada</th></tr></thead><tbody>
+      <tr><td>A planilha registra todas as vendas do período</td><td>A queda e a concentração em sex/sáb podem ser efeito do recorte</td></tr>
+      <tr><td>O nome identifica o cliente</td><td>Homônimos se somam; grafias diferentes se dividem</td></tr>
+      <tr><td>Carne = Portuguesa, Calabresa e Frango Catupiry</td><td>As ações podem proteger o sabor errado</td></tr>
+      <tr><td>Motoboy R$ 120/noite, tripé R$ 50, combo de cerca de R$ 140, margem de 30%</td><td>Mudam o custo e o ponto de equilíbrio</td></tr>
+      <tr><td>Entregas longas atrasam a Zona Leste (a base não confirma, p = 0,23)</td><td>A rota fixa não reduz o atraso</td></tr>
+      <tr><td>As metas são propostas da dupla, não previsões</td><td>Revisão no fim do mês 1</td></tr>
+    </tbody></table>
+
+    <div class="sub">
+      <h2>Limitações<span class="g">da base</span></h2>
+      <div class="cols c4" style="margin-top:28px">
+        <div class="it"><h4>Cobre pouco tempo</h4><p>82 dias, com venda em só 29; não há sazonalidade nem histórico anterior a 02/08/2023.</p></div>
+        <div class="it"><h4>Não mede a operação</h4><p>Sem horário, tempo de entrega, custos ou adicionais: o atraso só aparece quando o cliente reclama.</p></div>
+        <div class="it"><h4>Tem amostras pequenas</h4><p>163 clientes e 198 pedidos; resultados com poucos casos são indícios.</p></div>
+        <div class="it"><h4>Não fala do mercado</h4><p>Não há dados de concorrência; a aba de dados auxiliares é só qualitativa.</p></div>
+      </div>
+      <div class="flat g" style="margin-top:26px"><strong>Por isso, a primeira entrega das estratégias é dado:</strong> a landing page e a pergunta pós-pedido criam os campos que faltam.</div>
+    </div>
+
+    <div class="sub">
+      <h2>Uso de inteligência<span class="g">artificial</span></h2>
+      <p class="small" style="margin-top:10px">Claude, da Anthropic.</p>
+      <div class="cols c3" style="margin-top:22px">
+        <div class="it g"><h4 style="color:var(--ba)">Etapas do trabalho em que a IA foi utilizada</h4><p>Limpeza e perfil da base, em Python<br>Análise, testes estatísticos e clusterização (K-means)<br>Produção dos 22 gráficos<br>Revisão dos números das Etapas 3 a 5</p></div>
+        <div class="it g"><h4 style="color:var(--ba)">Em quais seções do manuscrito</h4><p>Etapa 2: números, gráficos e segmentos em código; texto reorganizado pela dupla<br>Etapas 3 a 5: escritas pela dupla; a IA conferiu e recalculou números<br>Etapa 6: texto do grupo junto à IA</p></div>
+        <div class="it g"><h4 style="color:var(--ba)">Descrições do limite de uso</h4><p>Estratégias, públicos e metas são da dupla<br>Nenhum número sem cálculo sobre a planilha; nenhum dado externo<br>Erros de revisão corrigidos<br>Nenhuma imagem gerada por IA; base fictícia</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="producoes" data-nav>
+  <div class="chk t" style="background:repeating-conic-gradient(var(--to) 0 25%,var(--ba) 0 50%) 0 0/40px 40px"></div>
+  <div class="wrap band">
+    <h2>Nossas<span class="g">produções</span></h2>
+    <div class="prods" style="margin-top:30px" id="prods"></div>
+    <p style="margin-top:40px;font-size:15px">Jurandir Pizza's · Proposta de CRM · Marcelo e Gabriella · Gestão de Dados Digitais · FAAP</p>
+  </div>
+  <div class="rib"><div class="st"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div><span>– Muito obrigado –</span><div class="st"><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg></div></div>
+</footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+/* ---------- links das produções: preencha os campos vazios ---------- */
+const PRODUCOES=[
+ {t:'Apresentação',d:'Slides no Canva, Etapas 1 a 6.',url:'https://www.canva.com/d/dnPtx-zkJ75lTVY'},
+ {t:'Documento final',d:'Google Docs, guia "Rascunho" com as Etapas 1 a 6.',url:'https://docs.google.com/document/d/13dwTg7Xd_ZSRBSnYsDk2TI4YRl8JDf7EFOmb6dxOztg'},
+ {t:'Base de dados do professor',d:'Planilha da Avaliação N2 (Filipe Crespo, CRM 2026/2, FAAP) usada no levantamento dos dados.',url:'https://docs.google.com/spreadsheets/d/1mq2ZxyeoLWpiW_3XHcC6mbG7UkPIC77wkF5-FyFyOt4/edit?usp=drivesdk'}
+];
+const D={
+ sab:[['Mussarela',50],['Portuguesa',41],['Marguerita',29],['Quatro Queijos',25],['Palmito',14],['Rúcula',11],['Camarão',10],['Atum com mussarela',8],['Frango Catupiry',6],['Calabresa',4]],
+ dias:[['Seg',0,11],['Ter',4,11],['Qua',15,12],['Qui',13,12],['Sex',76,12],['Sáb',76,12],['Dom',14,12]],
+ sem:[['31/07',32],['07/08',42],['14/08',5],['21/08',27],['28/08',9],['04/09',24],['11/09',8],['18/09',22],['25/09',10],['02/10',8],['09/10',4],['16/10',7]],
+ mot:[['Atraso por raio de entrega',6,3],['Atraso no pico de sábado',8,0],['Atraso no pico de sexta',7,0],['Atendimento (gargalo operacional)',0,5],['Qualidade do ingrediente',0,1]],
+ reg:[['Zona Leste',133,15.8,20.2],['Limão (Zona Norte)',34,5.9,25.9],['Outras cidades',28,21.4,16.7],['Centro (SP)',3,33.3,0]],
+ gap:[['1 a 7',5],['8 a 14',11],['15 a 21',9],['22 a 28',1],['29 a 35',1],['36 a 42',2],['43 a 49',3],['50 a 56',1]],
+ seg:[
+  {k:'A',n:'Fiéis sem atrito',perf:'Duas compras, sem reclamação; pedem mais por telefone.',cli:19,pc:11.7,rec:2802.2,pr:19.1,rpc:147.48,nota:3.74,a:0,e:9,p:10,ris:1484.0,can:[42,47,11],mes:[22,16,0],ms:[0,0,0,0],
+   h:['97% dos pedidos em sexta ou sábado.','Nenhum pedido em outubro: o grupo que mais vale está esfriando.','Pedem mais por telefone (47%) do que por WhatsApp (42%).','O sabor mais pedido é a Portuguesa (34%), que leva carne e tem margem de 10%.']},
+  {k:'B',n:'Reclamaram e voltaram',perf:'Voltaram mesmo depois de reclamar.',cli:13,pc:8.0,rec:1872.4,pr:12.8,rpc:144.03,nota:3.35,a:4,e:5,p:4,ris:575.2,can:[65,23,12],mes:[11,11,4],ms:[10,4,1,1],
+   h:['62% dos pedidos com reclamação, e mesmo assim compraram duas vezes.','Maior parcela de ativos: 69% compraram nos últimos 50 dias.','Valem quase o mesmo que os fiéis: R$ 144,03 por cliente.']},
+  {k:'C',n:'Reclamaram e sumiram',perf:'Uma compra; pior nota da base (2,43).',cli:14,pc:8.6,rec:1024.6,pr:7.0,rpc:73.19,nota:2.43,a:1,e:2,p:11,ris:803.9,can:[57,21,21],mes:[10,3,1],ms:[5,4,4,0],
+   h:['4 dos 5 casos de mau atendimento da base são deste grupo (um indício).','43% dos pedidos com nota 1 ou 2.','Nenhum cliente no Limão.','Público do áudio de desculpas do Seu Jurandir (Estratégia 2).']},
+  {k:'D',n:'Compra única, Zona Leste, sex/sáb',perf:'Maior segmento; sem reclamação.',cli:50,pc:30.7,rec:3723.9,pr:25.4,rpc:74.48,nota:3.69,a:10,e:7,p:33,ris:2410.7,can:[59,25,16],mes:[33,8,10],ms:[0,0,0,0],
+   h:['Único segmento que cresce de setembro para outubro.','Trouxe 10 dos 15 clientes novos de outubro.','Maior receita parada: R$ 2.410,70, de 33 clientes sem comprar há mais de 50 dias.']},
+  {k:'E',n:'Compra única, fora da Zona Leste',perf:'Limão e outras cidades.',cli:27,pc:16.6,rec:1975.3,pr:13.5,rpc:73.16,nota:3.78,a:2,e:5,p:20,ris:1466.0,can:[59,37,4],mes:[17,8,2],ms:[0,0,0,0],
+   h:['Mais da metade dos pedidos vem do Limão.','Sem reclamação e com nota 3,78.','Público da Estratégia 1, ao lado do segmento D.']},
+  {k:'F',n:'Compra única, fora do pico',perf:'Terça a quinta ou domingo.',cli:31,pc:19.0,rec:2347.8,pr:16.0,rpc:75.74,nota:3.78,a:1,e:19,p:11,ris:800.9,can:[50,41,9],mes:[11,20,1],ms:[0,0,0,0],
+   h:['Compraram só fora de sexta e sábado, sem reclamação.','19 dos 31 fizeram a primeira compra em setembro; quase sumiram em outubro.','Público do Domingo da Família (Estratégia 2).']},
+  {k:'G',n:'Premium Camarão',perf:'Sabor mais caro (R$ 89,90).',cli:9,pc:5.5,rec:899.0,pr:6.1,rpc:99.89,nota:3.70,a:1,e:3,p:5,ris:449.5,can:[80,0,20],mes:[4,5,1],ms:[0,1,0,0],
+   h:['Formado só por quem pede Camarão.','80% dos pedidos pelo WhatsApp.','Maior receita por cliente entre os de compra única: R$ 99,89.']}
+ ],
+ e1:[['Fotos reais no lugar da IA','Instagram','Assinatura "Pizza boa, sem frescura. Feita por gente de verdade." Reforça a qualidade, e os Dados Auxiliares mostram que a Zona Leste valoriza atendimento personalizado, ambiente familiar e produto artesanal.'],
+  ['Um vídeo por semana','Instagram','Gravado na terça, que tem só 0,4 pedido por dia. Quadros como "Seu Jurandir responde", em que ele lê uma reclamação real de atraso e conta o que mudou.'],
+  ['"Chama no Zap" no fim do vídeo','Instagram → WhatsApp','Com a pergunta "como conheceu a gente?". Cria o contato e o dado de indicação que a base não tem.'],
+  ['Landing page do Seu Jurandir','Link da bio','"Pedir agora no WhatsApp" ou "Quero ser Freguês" (nome, WhatsApp, bairro, sabor favorito, origem e aceite). Alimenta a lista da Estratégia 2.']],
+ e2:[['Pedir consentimento no fim do pedido: "Posso te avisar quando o forno acender?"','Todos','A base não tem contato, e a LGPD exige consentimento.'],
+  ['Recado de quinta às 16h para pedir a pizza de sexta, com horário marcado (19h, 20h ou 21h)','A, B, D, G','A recompra acontece em cerca de 17 dias, quase sempre em semanas cheias.'],
+  ['Limite de pedidos por horário e motoboy extra em sexta e sábado','Todos','Os 15 atrasos de pico são de sexta e sábado.'],
+  ['Rota e horário fixos para Limão e outras cidades, ou retirada','Fora da Zona Leste','Hipótese da dupla: entregas longas ocupam o motoboy e atrasam a Zona Leste (a base não confirma).'],
+  ['Domingo da Família: combo de duas pizzas sem carne','F, D','Ocupa os dias fracos e sobe o ticket de uma pizza por pedido (R$ 73,97).'],
+  ['Cartão do Freguês: cortesia sem carne na 5ª pizza','A, B','Cliente que volta vale R$ 147, contra R$ 75.'],
+  ['Áudio de desculpas do Seu Jurandir','C (14 clientes)','Nota média 2,43; quem reclamou voltou mais (41,7%) do que quem não reclamou (16,5%), um indício.'],
+  ['Pergunta pós-pedido: "De 1 a 5, como chegou?"','Todos','52 das 69 notas 3 vieram sem reclamação.']]
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const brl=v=>'R$ '+nf(v,2);
+const $=id=>document.getElementById(id);
+const row=(lb,w,v,tip,cls='',k='')=>`<div class="br" tabindex="0" data-tip="${esc(tip)}"${k?` data-k="${k}"`:''}><div class="lb">${esc(lb)}</div><div class="tr"><i class="${cls}" style="width:${w}%"></i></div><div class="v">${esc(v)}</div></div>`;
+const srow=(lb,parts,v,tip,k)=>`<div class="br" tabindex="0" data-tip="${esc(tip)}"${k?` data-k="${k}"`:''}><div class="lb">${esc(lb)}</div><div class="tr">${parts.map(([w,c,t])=>`<i class="${c}" style="width:${w}%">${w>=7?esc(t):''}</i>`).join('')}</div><div class="v">${esc(v)}</div></div>`;
+
+/* sabores */
+$('cSab').innerHTML=D.sab.map(([s,n])=>row(s,n/50*100,`${n} (${nf(n/198*100,1)}%)`,`${s}: ${n} pedidos, ${nf(n/198*100,1)}% do total`,s==='Frango Catupiry'?'hi':'')).join('');
+/* dias */
+$('cDia').innerHTML=D.dias.map(([d,n,c])=>`<div class="col" tabindex="0" data-tip="${d}: ${n} pedidos em ${c} dias de calendário = ${nf(n/c,1)} por dia"><b>${n}</b><i class="${n>50?'hi':''}" style="height:${n/76*72}%"></i><span>${d}<br>${nf(n/c,1)}/dia</span></div>`).join('');
+/* intervalo */
+$('cGap').innerHTML=D.gap.map(([l,n],i)=>`<div class="col" tabindex="0" data-tip="${l} dias: ${n} cliente${n>1?'s':''}"><b>${n}</b><i class="${i<3?'hi':''}" style="height:${n/11*72}%"></i><span>${l}</span></div>`).join('');
+/* motivos */
+$('cMot').innerHTML=D.mot.map(([m,p,o])=>srow(m,[[p/9*100,'k1',p],[o/9*100,'k3',o]],p+o,`${m}: ${p} em sexta ou sábado, ${o} nos outros dias`)).join('');
+/* regiões */
+{const cols=[['Pedidos',1,133,v=>v],['% com reclamação',2,33.3,v=>nf(v,1)+'%'],['% de clientes recorrentes',3,33.3,v=>nf(v,1)+'%']];
+ $('cReg').innerHTML=cols.map(([t,i,mx,f])=>`<div><div class="ft" style="font-size:13px;min-height:2.6em">${t}</div><div class="bars">${D.reg.map(r=>`<div class="br" tabindex="0" data-tip="${esc(r[0])}: ${f(r[i])}"><div class="lb"></div><div class="tr"><i class="${(i===2&&r[0].startsWith('Outras'))||(i!==1&&r[0].startsWith('Lim'))?'hi':''}" style="width:${r[i]/mx*100}%"></i></div><div class="v">${f(r[i])}</div></div><div style="font-size:12px;color:var(--ba);margin:-4px 0 4px">${esc(r[0])}</div>`).join('')}</div></div>`).join('');}
+/* semana: svg line */
+{const fig=$('cSem'),s=fig.querySelector('svg');
+ const draw=()=>{const W=s.clientWidth,H=s.clientHeight,pl=36,pr=14,pt=22,pb=40,mx=45,n=D.sem.length;
+  const x=i=>pl+i*(W-pl-pr)/(n-1),y=v=>pt+(1-v/mx)*(H-pt-pb);const sm=W<520;
+  let g='';[0,10,20,30,40].forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#1a7446" stroke-opacity=".18"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#1a7446">${v}</text>`});
+  g+=`<polyline fill="none" stroke="#ed3810" stroke-width="3" points="${D.sem.map((d,i)=>x(i)+','+y(d[1])).join(' ')}"/>`;
+  D.sem.forEach((d,i)=>{g+=`<circle cx="${x(i)}" cy="${y(d[1])}" r="6" fill="#ffb800" stroke="#ed3810" stroke-width="2" tabindex="0" data-tip="Semana de ${d[0]}: ${d[1]} pedidos"/>`;
+   if(!sm||i%2===0)g+=`<text x="${x(i)}" y="${H-pb+20}" text-anchor="middle" font-size="12" fill="#1a7446">${d[0]}</text>`;
+   g+=`<text x="${x(i)}" y="${y(d[1])-11}" text-anchor="middle" font-size="12" font-weight="700" fill="#c42a08">${d[1]}</text>`});
+  s.innerHTML=g};
+ const roSem=new ResizeObserver(draw);roSem.observe(s);}
+/* segmentos: gráficos */
+const S=D.seg;
+$('cCR').innerHTML=S.map(g=>`<div data-k="${g.k}" class="grp" style="display:grid;gap:3px;margin-bottom:6px">${row(g.k+'. '+g.n,g.pc/31*100,nf(g.pc,1)+'%',`${g.k}. ${g.n}: ${nf(g.pc,1)}% dos clientes (${g.cli})`,'')}${row('',g.pr/31*100,nf(g.pr,1)+'%',`${g.k}. ${g.n}: ${nf(g.pr,1)}% da receita (${brl(g.rec)})`,'hi')}</div>`).join('');
+$('cRecen').innerHTML=S.map(g=>srow(g.k+'. '+g.n,[[g.a/50*100,'k2',g.a],[g.e/50*100,'k3',g.e],[g.p/50*100,'k1',g.p]],g.cli,`${g.k}: ${g.a} ativos, ${g.e} esfriando, ${g.p} parados`,g.k)).join('');
+$('cMes').innerHTML=S.map(g=>{const pd=[g.mes[0]/30,g.mes[1]/30,g.mes[2]/22];return `<div data-k="${g.k}" style="display:grid;gap:2px;margin-bottom:8px">${['k3','k2','k1'].map((c,i)=>row(i===0?g.k+'. '+g.n:'',pd[i]/1.15*100,nf(pd[i],2),`${g.k}, ${['agosto','setembro','outubro'][i]}: ${g.mes[i]} pedidos = ${nf(pd[i],2)} por dia`,c)).join('')}</div>`}).join('');
+$('cCan').innerHTML=S.map(g=>srow(g.k+'. '+g.n,[[g.can[0],'k1',g.can[0]+'%'],[g.can[1],'k2',g.can[1]+'%'],[g.can[2],'k3',g.can[2]+'%']],'',`${g.k}: WhatsApp ${g.can[0]}%, telefone ${g.can[1]}%, balcão ${g.can[2]}%`,g.k)).join('');
+$('cMS').innerHTML=S.filter(g=>g.ms.some(v=>v)).map(g=>{const t=g.ms.reduce((a,b)=>a+b,0);return srow(g.k+'. '+g.n,[[g.ms[0]/16*100,'k1',g.ms[0]],[g.ms[1]/16*100,'k2',g.ms[1]],[g.ms[2]/16*100,'k3',g.ms[2]],[g.ms[3]/16*100,'k4',g.ms[3]]],t,`${g.k}: atraso no pico ${g.ms[0]}, raio ${g.ms[1]}, atendimento ${g.ms[2]}, qualidade ${g.ms[3]}`,g.k)}).join('');
+$('cRis').innerHTML=[...S].sort((a,b)=>b.ris-a.ris).map(g=>row(g.k+'. '+g.n,g.ris/2410.7*100,brl(g.ris),`${g.k}: ${brl(g.ris)} de ${g.p} clientes parados`,g.k==='D'?'hi':'',g.k)).join('');
+$('tBase').tBodies[0].innerHTML=S.map(g=>`<tr data-k="${g.k}"><td>${g.k}. ${esc(g.n)}</td><td class="r">${brl(g.rpc)}</td><td class="r">${nf(g.nota,2)}</td><td class="r">${g.a}</td><td class="r">${g.e}</td><td class="r">${g.p}</td></tr>`).join('')+`<tr class="tot"><td>Total</td><td class="r">R$ 89,85</td><td class="r">3,59</td><td class="r">19</td><td class="r">50</td><td class="r">94</td></tr>`;
+/* seletor */
+const pick=k=>{const g=S.find(x=>x.k===k);
+ document.querySelectorAll('#segBtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ $('segPanel').innerHTML=`<div><h3>${g.k}. ${esc(g.n)}</h3><p class="perf">${esc(g.perf)}</p>
+  <div class="kv"><div><div class="num">${g.cli}</div><div>clientes (${nf(g.pc,1)}%)</div></div><div><div class="num">${nf(g.pr,1)}%</div><div>da receita (${brl(g.rec)})</div></div><div><div class="num">${brl(g.rpc)}</div><div>receita por cliente</div></div>
+  <div><div class="num">${nf(g.nota,2)}</div><div>nota média</div></div><div><div class="num">${brl(g.ris)}</div><div>receita parada (+50 dias)</div></div><div><div class="num">${g.a} · ${g.e} · ${g.p}</div><div>ativos · esfriando · parados</div></div></div></div>
+  <div><div class="ft">Destaques</div><ul>${g.h.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <div class="ft" style="margin-top:18px">Canal dos pedidos</div><div class="stk">${srow('',[[g.can[0],'k1','WhatsApp '+g.can[0]+'%'],[g.can[1],'k2','Tel. '+g.can[1]+'%'],[g.can[2],'k3','Balcão '+g.can[2]+'%']],'',`WhatsApp ${g.can[0]}%, telefone ${g.can[1]}%, balcão ${g.can[2]}%`).replace('class="br"','class="br solo"')}</div></div>`;
+ document.querySelectorAll('[data-k]').forEach(e=>{if(e.closest('#segBtns'))return;e.classList.toggle('seg-on',e.dataset.k===k)});
+ try{localStorage.setItem('jp-seg',k)}catch(e){}};
+$('segBtns').innerHTML=S.map(g=>`<button type="button" data-k="${g.k}" aria-pressed="false" aria-label="Segmento ${g.k}: ${esc(g.n)}">${g.k}</button>`).join('');
+$('segBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
+let first='A';try{first=localStorage.getItem('jp-seg')||'A'}catch(e){}
+pick(S.some(g=>g.k===first)?first:'A');
+/* ações */
+const acc=(arr,el,two)=>{$(el).innerHTML=arr.map((a,i)=>`<details><summary><span class="n">${i+1}</span><span class="t">${esc(a[0])}</span><span class="w">${esc(a[1])}</span></summary><div class="why"><b>${two?'Para quem: ':'Onde: '}</b>${esc(a[1])}<br><b>Por quê: </b>${esc(a[2])}</div></details>`).join('')};
+acc(D.e1,'acE1',false);acc(D.e2,'acE2',true);
+/* calculadora */
+const m=$('m'),T=$('T'),F=$('F');
+const calc=()=>{const mm=+m.value/100,t=Math.max(+T.value||0,0),f=Math.max(+F.value||0,0);
+ $('mv').textContent=nf(+m.value)+'%';
+ const cust=(1-mm)*f,l5=2*mm*t,s5=l5-cust,s4=mm*t-cust;
+ $('sal5').textContent=(s5>=0?'+ ':'− ')+brl(Math.abs(s5));$('sal5').className='big '+(s5>=0?'pos':'neg');
+ $('ver5').textContent=s5>=0?'A cortesia na 5ª pizza se paga.':'A cortesia na 5ª pizza ainda não se paga com essa margem.';
+ $('cust').textContent=brl(cust);$('luc5').textContent=brl(l5);
+ $('min5').textContent=t+f>0?nf(f/(2*t+f)*100,1)+'%':'–';$('min4').textContent=t+f>0?nf(f/(t+f)*100,1)+'%':'–';
+ $('rec5').textContent=brl(2*t);$('sal4').textContent=(s4>=0?'+ ':'− ')+brl(Math.abs(s4));};
+[m,T,F].forEach(i=>i.addEventListener('input',calc));
+document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.m)m.value=b.dataset.m;if(b.dataset.t)T.value=b.dataset.t;if(b.dataset.f)F.value=b.dataset.f;calc()});
+calc();
+/* produções */
+$('prods').innerHTML=PRODUCOES.map(p=>`<div class="prod"><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir →</a>`:'<span class="pend">Link a preencher</span>'}</div>`).join('');
+/* tooltip */
+const tip=$('tip');
+const show=(el,x,y)=>{tip.textContent=el.dataset.tip;tip.classList.add('on');const r=tip.getBoundingClientRect();tip.style.left=Math.min(x+14,innerWidth-r.width-8)+'px';tip.style.top=Math.max(y-r.height-12,8)+'px'};
+document.addEventListener('pointermove',e=>{const el=e.target.closest('[data-tip]');if(el)show(el,e.clientX,e.clientY);else tip.classList.remove('on')});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();show(el,r.left+r.width/2,r.top)}});
+document.addEventListener('focusout',()=>tip.classList.remove('on'));
+/* menu ativo */
+const links=[...document.querySelectorAll('nav a.l')];
+const navObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const on=links.find(a=>a.classList.contains('on'));if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('[data-nav]').forEach(s=>navObs.observe(s));
+/* revelar ao rolar */
+const q1Obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');q1Obs.unobserve(en.target)}}),{threshold:.3});
+q1Obs.observe($('q1'));
+}
+</script>
+</body>
+</html>
