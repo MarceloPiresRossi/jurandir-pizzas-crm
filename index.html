@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jurandir Pizza's · CRM</title>
+<link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Lilita+One&display=swap" rel="stylesheet">
@@ -77,6 +78,20 @@ nav a.l.on{color:var(--to);border-color:var(--to)}
 .et{border-top:6px solid var(--ba);padding-top:clamp(36px,5vw,64px)}
 .ettl{font-size:clamp(48px,7vw,96px);color:var(--to);padding-bottom:14px;border-bottom:6px solid var(--to);display:inline-block}
 .et+.wrap.band{padding-top:clamp(24px,3vw,40px)}
+/* visualizador de slides */
+.deck{display:grid;gap:14px;max-width:max(320px,calc((100svh - 240px) * 16 / 9));margin-inline:auto}
+.deck .stage{position:relative;border:12px solid var(--mu);border-radius:28px;overflow:hidden;background:var(--cr);aspect-ratio:16/9}
+.deck .stage img{display:block;width:100%;height:100%;object-fit:contain}
+.deck .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.deck .nb{display:flex;gap:10px;align-items:center}
+.deck button,.deck .pdf{font:inherit;font-weight:700;min-height:44px;min-width:44px;padding:0 16px;border:3px solid var(--ba);background:var(--cr);color:var(--ba);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.deck button:hover,.deck .pdf:hover{background:var(--ba);color:var(--cr)}
+.deck .pdf{background:var(--to);border-color:var(--to);color:var(--cr)}
+.deck .cnt{font-family:"Lilita One";font-size:24px;color:var(--to);min-width:4.5em;text-align:center}
+.deck .thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.deck .thumbs button{padding:0;border:3px solid transparent;background:none;flex:none;width:120px;min-height:0}
+.deck .thumbs button[aria-current=true]{border-color:var(--to)}
+.deck .thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 /* editorial blocks */
 .cols{display:grid;gap:clamp(22px,3vw,40px)}
 .c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -264,6 +279,7 @@ footer h2{color:var(--cr)}footer h2 .g{color:var(--mu)}
       <li><a class="l" href="#etapa4">4 · Estratégia 2</a></li>
       <li><a class="l" href="#etapa5">5 · Viabilidade</a></li>
       <li><a class="l" href="#etapa6">6 · Premissas e IA</a></li>
+      <li><a class="l" href="#apresentacao">Apresentação</a></li>
       <li><a class="l" href="#producoes">Produções</a></li>
     </ul>
   </div>
@@ -685,6 +701,21 @@ footer h2{color:var(--cr)}footer h2 .g{color:var(--mu)}
     </div>
   </div>
 </section>
+<!-- ============ APRESENTAÇÃO ============ -->
+<section id="apresentacao" data-nav>
+  <div class="et"><div class="wrap"><h2 class="ettl">Apresentação</h2></div></div>
+  <div class="wrap band">
+    <p class="lead">Os slides do trabalho, exportados do Canva. Use as setas, o teclado (← →) ou as miniaturas.</p>
+    <div class="deck" id="deck" style="margin-top:22px">
+      <div class="stage"><img id="dImg" src="slides/s01.webp" alt="Slide 1 da apresentação"></div>
+      <div class="bar">
+        <div class="nb"><button type="button" id="dPrev" aria-label="Slide anterior">←</button><span class="cnt" id="dCnt" aria-live="polite">1 / 43</span><button type="button" id="dNext" aria-label="Próximo slide">→</button></div>
+        <a class="pdf" href="Jurandir_Pizzas_CRM.pdf" target="_blank" rel="noopener">Abrir o PDF completo</a>
+      </div>
+      <div class="thumbs" id="dThumbs" aria-label="Miniaturas dos slides"></div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer id="producoes" data-nav>
@@ -702,7 +733,7 @@ footer h2{color:var(--cr)}footer h2 .g{color:var(--mu)}
 {
 /* ---------- links das produções: preencha os campos vazios ---------- */
 const PRODUCOES=[
- {t:'Apresentação',d:'Slides no Canva, Etapas 1 a 6.',url:'https://www.canva.com/d/dnPtx-zkJ75lTVY'},
+ {t:'Apresentação',d:'Slides do trabalho em PDF, Etapas 1 a 6.',url:'Jurandir_Pizzas_CRM.pdf'},
  {t:'Documento final',d:'Google Docs, guia "Base" com as Etapas 1 a 6.',url:'https://docs.google.com/document/d/13dwTg7Xd_ZSRBSnYsDk2TI4YRl8JDf7EFOmb6dxOztg'},
  {t:'Base de dados do professor',d:'Planilha da Avaliação N2 (Filipe Crespo, CRM 2026/2, FAAP) usada no levantamento dos dados.',url:'https://docs.google.com/spreadsheets/d/1mq2ZxyeoLWpiW_3XHcC6mbG7UkPIC77wkF5-FyFyOt4/edit?usp=drivesdk'}
 ];
@@ -811,6 +842,18 @@ const calc=()=>{const mm=+m.value/100,t=Math.max(+T.value||0,0),f=Math.max(+F.va
 document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.m)m.value=b.dataset.m;if(b.dataset.t)T.value=b.dataset.t;if(b.dataset.f)F.value=b.dataset.f;calc()});
 calc();
+/* apresentação */
+{const N=43,img=$('dImg'),cnt=$('dCnt'),th=$('dThumbs');let i=0;
+ const src=k=>'slides/s'+String(k+1).padStart(2,'0')+'.webp';
+ th.innerHTML=Array.from({length:N},(_,k)=>`<button type="button" data-i="${k}" aria-label="Slide ${k+1}"><img src="${src(k)}" alt="" loading="lazy"></button>`).join('');
+ const go=k=>{i=(k+N)%N;img.src=src(i);img.alt='Slide '+(i+1)+' da apresentação';cnt.textContent=(i+1)+' / '+N;
+  th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i));
+  const b=th.children[i];th.scrollLeft=b.offsetLeft-th.offsetLeft-th.clientWidth/2+b.offsetWidth/2;
+  [i+1,i-1].forEach(j=>{if(j>=0&&j<N)(new Image).src=src(j)})};
+ $('dPrev').addEventListener('click',()=>go(i-1));$('dNext').addEventListener('click',()=>go(i+1));
+ th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+ $('deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(i+1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(i-1);e.preventDefault()}});
+ $('deck').tabIndex=-1;go(0);}
 /* produções */
 $('prods').innerHTML=PRODUCOES.map(p=>`<div class="prod"><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir →</a>`:'<span class="pend">Link a preencher</span>'}</div>`).join('');
 /* rótulos das tabelas no celular */
